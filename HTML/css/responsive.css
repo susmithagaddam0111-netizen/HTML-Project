@@ -1,0 +1,231 @@
+/* Responsive Media Queries */
+
+/* --- Laptop Breakpoint (max-width: 1200px) --- */
+@media (max-width: 1200px) {
+  .hero-title {
+    font-size: calc(var(--fs-xxl) * 1.1);
+  }
+  
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  .slider-control-btn.prev { left: -20px; }
+  .slider-control-btn.next { right: -20px; }
+}
+
+/* --- Large Tablet Breakpoint (max-width: 992px) --- */
+@media (max-width: 992px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    text-align: center;
+  }
+  
+  .hero-content {
+    align-items: center;
+  }
+  
+  .hero-subtitle {
+    margin: 0 auto;
+  }
+  
+  .hero-buttons {
+    justify-content: center;
+  }
+  
+  .hero-stats-quick {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .hero-visual {
+    order: -1; /* Graphic on top for mobile/tablet */
+    height: 380px;
+    margin-bottom: var(--space-sm);
+  }
+
+  .hero-illustration {
+    max-height: 100%;
+    width: auto;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  .pricing-card.popular {
+    transform: scale(1);
+  }
+  .pricing-card.popular:hover {
+    transform: translateY(-5px);
+  }
+
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-info {
+    min-height: auto;
+    gap: 30px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr repeat(2, 1fr);
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --- Tablet Breakpoint (max-width: 768px) --- */
+@media (max-width: 768px) {
+  .section {
+    padding: var(--space-lg) 0;
+  }
+
+  /* Hamburger Menu Activation */
+  .menu-toggle {
+    display: flex;
+    z-index: calc(var(--z-nav) + 1);
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--bg-primary);
+    border-left: 1px solid var(--border-color);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 100px var(--space-md) var(--space-md) var(--space-md);
+    gap: var(--space-sm);
+    transition: right var(--transition-normal);
+  }
+
+  .nav-menu.open {
+    right: 0;
+  }
+
+  .nav-link {
+    font-size: var(--fs-md);
+    width: 100%;
+    display: block;
+    padding: 10px 14px;
+  }
+
+  .nav-actions {
+    margin-right: 48px; /* Room for hamburger toggle */
+  }
+
+  .nav-actions .btn {
+    display: none; /* Hide primary header CTA on mobile menu to prevent crowding */
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  .slider-control-btn {
+    display: none; /* Hide prev/next buttons on mobile, rely on touch/swipe or dots */
+  }
+}
+
+/* --- Mobile Breakpoint (max-width: 480px) --- */
+@media (max-width: 480px) {
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-form .btn {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .floating-stat-card {
+    display: none; /* Hide floating cards on small mobile viewports for clean UI */
+  }
+  
+  .hero-visual {
+    height: 280px;
+  }
+  
+  .testimonial-card {
+    padding: var(--space-md) var(--space-xs);
+  }
+  
+  .testimonial-quote {
+    font-size: var(--fs-base);
+  }
+}
+
+/* --- Small Mobile Breakpoint (max-width: 320px) --- */
+@media (max-width: 320px) {
+  .hero-title {
+    font-size: var(--fs-xl);
+  }
+  
+  .nav-actions {
+    gap: 4px;
+  }
+}
